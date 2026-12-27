@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-111856-14FD-QiBernoulliWeightedMeans",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "86912ccc78cd60e7f247f935570ba16a7ff8480c7b86c3952b2e293952438258",
+      "source": {
+        "revision": "a812dc4bcb341f182d3cb29b1292a824560c92b3",
+        "path": "README.md",
+        "sha256": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f",
+        "authors": [
+          "Feng Qi"
+        ],
+        "locator": "Feng Qi, MathOverflow 444490, sole revision of April 10, 2023, both displays, from the definition of the normalized numbers through the final nonnegative index condition, second display for the inequality.",
+        "prior_credit": "Feng Qi posed this inequality on MathOverflow in April 2023 under the name qifeng618. Yue-Wu Li, Feng Qi and Wei-Shih Du restated it as their second guess and identified Qi as the proposer. Chao-Ping Chen had asked about the related logarithmic ratio."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $B_m$ be the Bernoulli numbers, with $B_1=-1/2$. For integers $n\\ge1$ put\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\nFor every integer $r\\ge0$ define the mean\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$\nProve that for every integer $k\\ge0$,\n$$\\frac{C_{k+1}}{C_k}>\\frac{D_{k+4}}{D_{k+3}}.$$",
+          "title": "Qi’s strict inequality for adjacent weighted means of Bernoulli numbers",
+          "value": "Compare the coefficients directly. The corresponding function ratio is known to decrease, but that conclusion alone does not settle the coefficient inequality."
+        },
+        "zh": {
+          "statement": "令 $B_m$ 为伯努利数，取 $B_1=-1/2$。对整数 $n\\ge1$，记\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\n对每个整数 $r\\ge0$，定义平均值\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$\n证明对每个整数 $k\\ge0$ 都有\n$$\\frac{C_{k+1}}{C_k}>\\frac{D_{k+4}}{D_{k+3}}.$$",
+          "title": "Feng Qi 关于伯努利数相邻加权平均之比的严格不等式",
+          "value": "直接判定系数之间的严格不等式。相关函数之比已知递减，仅凭这个结论还不能确定系数之间的大小关系。"
+        }
+      }
+    }
+  }
 }
