@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for $k\\ge0$",
+      "id": "index",
+      "lean_fragment": "∀ k : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_k=\\frac{2^{2k}}{(2k)!}|B_{2k}|",
+      "id": "normalization",
+      "lean_fragment": "(2 : ℚ) ^ (2 * n) / (Nat.factorial (2 * n) : ℚ) * |bernoulli (2 * n)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(2^{2j+1}-1)T_{j+1}",
+      "id": "firstfactor",
+      "lean_fragment": "((2 : ℚ) ^ (2 * j + 1) - 1) * qiT (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(2^{2k-2j+4}-1)T_{k-j+2}",
+      "id": "secondfactor",
+      "lean_fragment": "qiD (r - j + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(2^{2k+8}-1\\bigr)T_{k+4}",
+      "id": "weight",
+      "lean_fragment": "((2 : ℚ) ^ (2 * n) - 1) * qiT n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{k+1}\\sum_{j=0}^{k}",
+      "id": "average",
+      "lean_fragment": "((r : ℚ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{j=0}^{k}",
+      "id": "range",
+      "lean_fragment": "∑ j ∈ Finset.range (r + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{k+2}\\sum_{j=0}^{k+1}",
+      "id": "next",
+      "lean_fragment": "qiMean (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "}>\\frac{\\bigl(2^{2k+8}-1\\bigr)T_{k+4}} {(2^{2k+6}-1)T_{k+3}}",
+      "id": "comparison",
+      "lean_fragment": "qiMean (k + 1) / qiMean k > qiD (k + 4) / qiD (k + 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a812dc4bcb341f182d3cb29b1292a824560c92b3",
+  "reading": {
+    "en": {
+      "contribution": "Compare the coefficients directly. The corresponding function ratio is known to decrease, but that conclusion alone does not settle the coefficient inequality.",
+      "credit": "Feng Qi posed this inequality on MathOverflow in April 2023 under the name qifeng618. Yue-Wu Li, Feng Qi and Wei-Shih Du restated it as their second guess and identified Qi as the proposer. Chao-Ping Chen had asked about the related logarithmic ratio.",
+      "motivation": "Moving up one index adds a summand and changes every pairing in a weighted average. How does the ratio of successive averages compare with the ratio of two individual factors?",
+      "statement": "Let $B_m$ be the Bernoulli numbers, with $B_1=-1/2$. For integers $n\\ge1$ put\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\nFor every integer $r\\ge0$ define the mean\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$\nProve that for every integer $k\\ge0$,\n$$\\frac{C_{k+1}}{C_k}>\\frac{D_{k+4}}{D_{k+3}}.$$",
+      "title": "Qi’s strict inequality for adjacent weighted means of Bernoulli numbers"
+    },
+    "zh": {
+      "contribution": "直接判定系数之间的严格不等式。相关函数之比已知递减，仅凭这个结论还不能确定系数之间的大小关系。",
+      "credit": "Feng Qi 于 2023 年 4 月以 qifeng618 署名在 MathOverflow 提出该不等式。Yue-Wu Li、Feng Qi 和 Wei-Shih Du 后来将它列为第二个猜想，并说明提问者是 Feng Qi。相关的对数比单调性问题由 Chao-Ping Chen 提出。",
+      "motivation": "下标增加一时，平均值中多出一项，原来各项的因子配对也全部改变。相邻两个平均值之比与两个单独因子之比，谁更大？",
+      "statement": "令 $B_m$ 为伯努利数，取 $B_1=-1/2$。对整数 $n\\ge1$，记\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\n对每个整数 $r\\ge0$，定义平均值\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$\n证明对每个整数 $k\\ge0$ 都有\n$$\\frac{C_{k+1}}{C_k}>\\frac{D_{k+4}}{D_{k+3}}.$$",
+      "title": "Feng Qi 关于伯努利数相邻加权平均之比的严格不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-111856-14FD-QiBernoulliWeightedMeans",
+  "review_scope": {
+    "boundary_cases": "The lower sum at index zero has just one term. The upper sum then has two. All normalized factors have positive indices. The strict sign in DLMF 24.2.2 makes the absolute Bernoulli numbers positive there. Thus the two denominators are positive, as each summand is positive.",
+    "correspondence": {
+      "conclusion": "The ratio of the means at successive indices is strictly greater than the ratio of the two indicated factors at every nonnegative integer.",
+      "correspondence": "In qiMean the range includes zero through r. Hence subtracting j from r never truncates. The second factor uses index r minus j plus two. Doubling this index gives the exponent twice r minus twice j plus four. At r equal to k plus one this gives the exponent twice k minus twice j plus six and the normalized term at k minus j plus three. The two choices of r divide by the appropriate numbers of summands. The right side uses qiD at k plus four and k plus three. Every displayed quantity is rational and all divisions have nonzero denominators.",
+      "definitions": "Indices are natural numbers. The normalization is used only at positive indices. Bernoulli values, powers, factorial quotients and both averages are exact rationals, ordered as in the reals.",
+      "hypotheses": "Let $B_m$ be the Bernoulli numbers, with $B_1=-1/2$. For integers $n\\ge1$ put\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\nFor every integer $r\\ge0$ define the mean\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$",
+      "reviewer": "site-review-xdi_1Y5bY0phI3poBgbkKnZMXqlGQKRpNQ9i7GA_9mM",
+      "scope": "The lower sum at index zero has just one term. The upper sum then has two. All normalized factors have positive indices. The strict sign in DLMF 24.2.2 makes the absolute Bernoulli numbers positive there. Thus the two denominators are positive, as each summand is positive.",
+      "source_statement": "Let $B_m$ be the Bernoulli numbers, with $B_1=-1/2$. For integers $n\\ge1$ put\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\nFor every integer $r\\ge0$ define the mean\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$\nProve that for every integer $k\\ge0$,\n$$\\frac{C_{k+1}}{C_k}>\\frac{D_{k+4}}{D_{k+3}}.$$"
+    },
+    "dependencies": "Mathlib Bernoulli numbers, factorials, finite sums, absolute values, rational arithmetic and strict order.",
+    "domains": "Indices are natural numbers. The normalization is used only at positive indices. Bernoulli values, powers, factorial quotients and both averages are exact rationals, ordered as in the reals.",
+    "nonvacuity": "At zero the two averages are one ninth and thirteen over two hundred seventy. The left ratio is thirteen over thirty and the right ratio is seventeen over forty two.",
+    "preparer": "site-publication-a812dc4bcb341f182d3cb29b1292a824560c92b3",
+    "reviewer": "site-review-xdi_1Y5bY0phI3poBgbkKnZMXqlGQKRpNQ9i7GA_9mM",
+    "source_sha256": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f",
+    "target_digest": "86912ccc78cd60e7f247f935570ba16a7ff8480c7b86c3952b2e293952438258"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi"
+    ],
+    "locator": "Feng Qi, MathOverflow 444490, sole revision of April 10, 2023, both displays, from the definition of the normalized numbers through the final nonnegative index condition, second display for the inequality.",
+    "path": "README.md",
+    "prior_credit": "Feng Qi posed this inequality on MathOverflow in April 2023 under the name qifeng618. Yue-Wu Li, Feng Qi and Wei-Shih Du restated it as their second guess and identified Qi as the proposer. Chao-Ping Chen had asked about the related logarithmic ratio.",
+    "revision": "a812dc4bcb341f182d3cb29b1292a824560c92b3",
+    "sha256": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f"
+  },
+  "source_digest": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f",
+  "sources": {
+    "README.md": {
+      "sha256": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Bernoulli\n\nnoncomputable def qiT (n : ℕ) : ℚ :=\n  (2 : ℚ) ^ (2 * n) / (Nat.factorial (2 * n) : ℚ) * |bernoulli (2 * n)|\n\nnoncomputable def qiD (n : ℕ) : ℚ :=\n  ((2 : ℚ) ^ (2 * n) - 1) * qiT n\n\nnoncomputable def qiMean (r : ℕ) : ℚ :=\n  (∑ j ∈ Finset.range (r + 1),\n    ((2 : ℚ) ^ (2 * j + 1) - 1) * qiT (j + 1) * qiD (r - j + 2)) /\n    ((r : ℚ) + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, qiMean (k + 1) / qiMean k > qiD (k + 4) / qiD (k + 3)\n",
+    "state": "preparing",
+    "target_digest": "86912ccc78cd60e7f247f935570ba16a7ff8480c7b86c3952b2e293952438258"
+  },
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "86912ccc78cd60e7f247f935570ba16a7ff8480c7b86c3952b2e293952438258",
-      "source": {
-        "revision": "a812dc4bcb341f182d3cb29b1292a824560c92b3",
-        "path": "README.md",
-        "sha256": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f",
-        "authors": [
-          "Feng Qi"
-        ],
-        "locator": "Feng Qi, MathOverflow 444490, sole revision of April 10, 2023, both displays, from the definition of the normalized numbers through the final nonnegative index condition, second display for the inequality.",
-        "prior_credit": "Feng Qi posed this inequality on MathOverflow in April 2023 under the name qifeng618. Yue-Wu Li, Feng Qi and Wei-Shih Du restated it as their second guess and identified Qi as the proposer. Chao-Ping Chen had asked about the related logarithmic ratio."
-      },
       "reading": {
         "en": {
           "statement": "Let $B_m$ be the Bernoulli numbers, with $B_1=-1/2$. For integers $n\\ge1$ put\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\nFor every integer $r\\ge0$ define the mean\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$\nProve that for every integer $k\\ge0$,\n$$\\frac{C_{k+1}}{C_k}>\\frac{D_{k+4}}{D_{k+3}}.$$",
@@ -35,7 +23,43 @@
           "title": "Feng Qi 关于伯努利数相邻加权平均之比的严格不等式",
           "value": "直接判定系数之间的严格不等式。相关函数之比已知递减，仅凭这个结论还不能确定系数之间的大小关系。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The lower sum at index zero has just one term. The upper sum then has two. All normalized factors have positive indices. The strict sign in DLMF 24.2.2 makes the absolute Bernoulli numbers positive there. Thus the two denominators are positive, as each summand is positive.",
+        "correspondence": {
+          "conclusion": "The ratio of the means at successive indices is strictly greater than the ratio of the two indicated factors at every nonnegative integer.",
+          "correspondence": "In qiMean the range includes zero through r. Hence subtracting j from r never truncates. The second factor uses index r minus j plus two. Doubling this index gives the exponent twice r minus twice j plus four. At r equal to k plus one this gives the exponent twice k minus twice j plus six and the normalized term at k minus j plus three. The two choices of r divide by the appropriate numbers of summands. The right side uses qiD at k plus four and k plus three. Every displayed quantity is rational and all divisions have nonzero denominators.",
+          "definitions": "Indices are natural numbers. The normalization is used only at positive indices. Bernoulli values, powers, factorial quotients and both averages are exact rationals, ordered as in the reals.",
+          "hypotheses": "Let $B_m$ be the Bernoulli numbers, with $B_1=-1/2$. For integers $n\\ge1$ put\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\nFor every integer $r\\ge0$ define the mean\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$",
+          "reviewer": "site-review-xdi_1Y5bY0phI3poBgbkKnZMXqlGQKRpNQ9i7GA_9mM",
+          "scope": "The lower sum at index zero has just one term. The upper sum then has two. All normalized factors have positive indices. The strict sign in DLMF 24.2.2 makes the absolute Bernoulli numbers positive there. Thus the two denominators are positive, as each summand is positive.",
+          "source_statement": "Let $B_m$ be the Bernoulli numbers, with $B_1=-1/2$. For integers $n\\ge1$ put\n$$T_n=\\frac{2^{2n}|B_{2n}|}{(2n)!},\\qquad D_n=(2^{2n}-1)T_n.$$\nFor every integer $r\\ge0$ define the mean\n$$C_r=\\frac{1}{r+1}\\sum_{j=0}^{r}(2^{2j+1}-1)T_{j+1}D_{r-j+2}.$$\nProve that for every integer $k\\ge0$,\n$$\\frac{C_{k+1}}{C_k}>\\frac{D_{k+4}}{D_{k+3}}.$$"
+        },
+        "dependencies": "Mathlib Bernoulli numbers, factorials, finite sums, absolute values, rational arithmetic and strict order.",
+        "domains": "Indices are natural numbers. The normalization is used only at positive indices. Bernoulli values, powers, factorial quotients and both averages are exact rationals, ordered as in the reals.",
+        "evidence": {
+          "audit_sha256": "822ac84ed21626c5c9dc597123714ae1f30e6d6b3da9cdbf8dd34bb9ddedea21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7f108f46623473859a4027cde6f406a38b8c5b800d114dbc1d23e58c1fa50a5"
+        },
+        "nonvacuity": "At zero the two averages are one ninth and thirteen over two hundred seventy. The left ratio is thirteen over thirty and the right ratio is seventeen over forty two.",
+        "preparer": "site-publication-a812dc4bcb341f182d3cb29b1292a824560c92b3",
+        "reviewer": "site-review-xdi_1Y5bY0phI3poBgbkKnZMXqlGQKRpNQ9i7GA_9mM",
+        "source_sha256": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f",
+        "target_digest": "86912ccc78cd60e7f247f935570ba16a7ff8480c7b86c3952b2e293952438258"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi"
+        ],
+        "locator": "Feng Qi, MathOverflow 444490, sole revision of April 10, 2023, both displays, from the definition of the normalized numbers through the final nonnegative index condition, second display for the inequality.",
+        "path": "README.md",
+        "prior_credit": "Feng Qi posed this inequality on MathOverflow in April 2023 under the name qifeng618. Yue-Wu Li, Feng Qi and Wei-Shih Du restated it as their second guess and identified Qi as the proposer. Chao-Ping Chen had asked about the related logarithmic ratio.",
+        "revision": "a812dc4bcb341f182d3cb29b1292a824560c92b3",
+        "sha256": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f"
+      },
+      "state": "ready",
+      "target_digest": "86912ccc78cd60e7f247f935570ba16a7ff8480c7b86c3952b2e293952438258"
     }
   }
 }
