@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first allowed index is zero and was checked directly with both summation terms in the numerator.",
+      "clause": "index",
+      "conclusion": "The same strict comparison is required for each natural outer index with no finite cutoff.",
+      "definitions": "The source uses a nonnegative summation parameter and has no requirement on its parity.",
+      "dependencies": "The base index and all subsequent summation bounds are expressed in the natural numbers.",
+      "hypotheses": "Every Bernoulli index reached after substitution is positive and even.",
+      "nonvacuity": "The domain contains zero and every successor, and the denominators are positive on the whole domain.",
+      "quantifiers": "The universal quantifier ranges over all natural values of the outer index, starting at zero.",
+      "scope_and_credit": "The final line of the original question explicitly gives the same lower bound on the index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first positive index it gives one third, from the Bernoulli number one sixth.",
+      "clause": "normalization",
+      "conclusion": "The definition yields exactly the rational coefficient named in the first displayed formula.",
+      "definitions": "It uses two to twice the index, divided by the factorial of twice the index, times the absolute even Bernoulli number.",
+      "dependencies": "Mathlib uses the standard Bernoulli sequence; the alternative convention for the first odd index cannot affect the calculation.",
+      "hypotheses": "The factorial is nonzero, and the normalized even Bernoulli number is strictly positive at positive index.",
+      "nonvacuity": "The standard even-sign formula ensures that none of the used normalized factors vanish.",
+      "quantifiers": "The normalization is used only at positive indices reached from the nonnegative outer parameter.",
+      "scope_and_credit": "This is the definition from Qi’s first display and is not a new theorem attributed to the catalogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor at summation index zero is one times the normalized first value, namely one third.",
+      "clause": "firstfactor",
+      "conclusion": "The encoded factor uses the same odd exponent in the lower and upper averages.",
+      "definitions": "The first factor is the power with odd exponent twice the summation index plus one, minus one, times the normalized number.",
+      "dependencies": "The term depends only on the summation index and the original normalized even Bernoulli numbers.",
+      "hypotheses": "The summation index is nonnegative and its normalized factor has positive index.",
+      "nonvacuity": "The weight is positive at zero and increases with the nonnegative summation index, so the factor cannot vanish.",
+      "quantifiers": "Each summand uses this factor at every index between zero and the inclusive upper bound.",
+      "scope_and_credit": "The odd exponent is taken from the displayed inequality in the fixed question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last summand the second factor has index two, both in the lower and the upper average.",
+      "clause": "secondfactor",
+      "conclusion": "Its exponent is twice the outer index minus twice the inner index plus four in the lower average.",
+      "definitions": "The weighted normalized factor has exponent twice its own index and not the odd exponent of the first factor.",
+      "dependencies": "The equivalence uses the natural subtraction guard supplied by membership in the finite summation range.",
+      "hypotheses": "The range guarantees the summation index is at most the outer parameter, so natural subtraction has the intended meaning.",
+      "nonvacuity": "Each such factor is positive because its index is at least two and the even Bernoulli number is nonzero.",
+      "quantifiers": "For each summation index the second factor uses the outer parameter minus that index plus two.",
+      "scope_and_credit": "The identification follows the fixed equation term by term, including the last summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero these factors have indices four and three and give the stated finite quotient.",
+      "clause": "weight",
+      "conclusion": "The two substitutions produce the exponents twice the outer index plus eight and plus six, in source order.",
+      "definitions": "A weighted term multiplies the corresponding normalized even Bernoulli number by two to twice its index minus one.",
+      "dependencies": "The separate weighted sequence is only a notation for the paired factors already printed in the source.",
+      "hypotheses": "All of these indices are positive, so the normalized factor and the power weight are positive.",
+      "nonvacuity": "The positive lower factor ensures the right-hand division is defined for every allowed index.",
+      "quantifiers": "The weights on the right are used exactly at outer indices plus four and plus three.",
+      "scope_and_credit": "The right side is the exact right-hand expression of the question and of the journal’s second guess.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two denominators at outer index zero are one and two, respectively.",
+      "clause": "average",
+      "conclusion": "The lower average uses the outer index plus one and the shifted average uses the outer index plus two.",
+      "definitions": "The mean is the finite sum over its inclusive range divided by its rational number of terms.",
+      "dependencies": "The rational cast and finite range cardinality account for the full normalization without rounding.",
+      "hypotheses": "The denominator is positive and coincides with the number of terms even at outer index zero.",
+      "nonvacuity": "Every mean has at least the first positive summand, so the quotient of successive means is well defined.",
+      "quantifiers": "For each nonnegative outer index, the aggregate is divided by one more than that index.",
+      "scope_and_credit": "The normalization is the arithmetic mean shown explicitly in the fixed source display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower sum at outer index zero contains the degree-zero summation term exactly once.",
+      "clause": "range",
+      "conclusion": "The lower range has the outer index plus one terms and the shifted range adds exactly one.",
+      "definitions": "The Lean range at successor length lists precisely the indices below that successor.",
+      "dependencies": "The interpretation uses the ordinary endpoint rule for the finite range and natural arithmetic.",
+      "hypotheses": "Membership in the range ensures no negative difference in the index of the second factor.",
+      "nonvacuity": "Both finite sums are nonempty at every outer parameter, including the smallest one.",
+      "quantifiers": "Each finite sum includes all natural summation indices from zero to the current outer index.",
+      "scope_and_credit": "Both endpoints are printed in the source and are kept in the formal comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At outer index zero the shifted mean contains two genuine terms, whereas the lower mean contains one.",
+      "clause": "next",
+      "conclusion": "The substitution gives the second index equal to the outer index minus the inner index plus three in integer notation.",
+      "definitions": "Substituting the successor in the mean changes its summation bound, its divisor and every paired second factor.",
+      "dependencies": "The shifted index arithmetic uses the range restriction and is valid even at its very last term.",
+      "hypotheses": "The last included term has positive normalized factors because the second index is still two.",
+      "nonvacuity": "Both terms at the first shifted mean are positive, so adding the last one has a genuine effect.",
+      "quantifiers": "For every outer index, the numerator uses the mean at the immediate successor.",
+      "scope_and_credit": "The numerator reproduces the source’s upper sum, including its shifted power and normalized Bernoulli indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the rational values thirteen thirtieths and seventeen forty-seconds satisfy the same strict direction.",
+      "clause": "comparison",
+      "conclusion": "The strict direction corresponds to the exact inequality requested by the original post.",
+      "definitions": "The left quotient is the successor mean over the current mean and the right quotient is the fourth shift over the third.",
+      "dependencies": "The statement covers the individual rational coefficients, independent of any analytic implication involving logarithms.",
+      "hypotheses": "The denominators are positive by the signs of the even Bernoulli numbers and the positive coefficients.",
+      "nonvacuity": "No division by zero can turn the universal target into comparison of undefined or collapsed values.",
+      "quantifiers": "The strict relation compares the two explicit rational quotients at every nonnegative parameter.",
+      "scope_and_credit": "Qi posed the coefficient inequality. Chen’s related logarithmic ratio is a different result and is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7f108f46623473859a4027cde6f406a38b8c5b800d114dbc1d23e58c1fa50a5",
+  "repository": "lean4human/L4H-20261227-111856-14FD-QiBernoulliWeightedMeans",
+  "reviewer_operation": "site-review-xdi_1Y5bY0phI3poBgbkKnZMXqlGQKRpNQ9i7GA_9mM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source comparison covers the starting index, the factorial and absolute Bernoulli normalization, both weights, both inclusive summation ranges and their means, the paired factors under the successor shift, both right-hand indices, and the final strict comparison. Positivity of all divisors makes the rational expression meaningful at every allowed index.",
+  "source_digest": "4fb7dc60a88f850895b83da558b7affcbabbf2cc3a6794a474bc1616dcf3c02f",
+  "target_id": "proposition"
+}
